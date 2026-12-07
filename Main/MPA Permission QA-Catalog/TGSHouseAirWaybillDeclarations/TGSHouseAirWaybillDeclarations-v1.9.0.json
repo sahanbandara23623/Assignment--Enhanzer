@@ -1,0 +1,269 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "v1",
+    "title": "TGS House Air Waybill Declarations",
+    "description": "This API allows consumers to submit House Air Waybill Declarations to CHAMP Traxon Global Security (TGS).",
+    "termsOfService": "https://developer.champ.aero/terms",
+    "contact": {
+      "name": "CHAMP Cargosystems",
+      "email": "api.gateway@champ.aero"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api-gateway.champ.aero/tgs/house-air-waybill/v1"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    },
+    {
+      "ApiKeyAuth": [],
+      "BearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "house-air-waybill-controller",
+      "description": "Submits a house air waybill declaration to TGS."
+    }
+  ],
+  "paths": {
+    "/eu-declarations": {
+      "post": {
+        "tags": [
+          "house-air-waybill-controller"
+        ],
+        "summary": "Submits a house air waybill declaration to TGS.",
+        "description": "Submits a house air waybill declaration to TGS.",
+        "operationId": "houseAirWaybillDeclaration",
+        "requestBody": {
+          "description": "House Air Waybill Information",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HouseAirWaybillData"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content (Successful)",
+            "content": {}
+          },
+          "400": {
+            "description": "Bad Request (Invalid syntax)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://api.swaggerhub.com/domains/CHAMP-Cargo-Systems/APIGatewayComponents/v1#/components/schemas/SyntaxErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (Authentication not done)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://api.swaggerhub.com/domains/CHAMP-Cargo-Systems/APIGatewayComponents/v1#/components/schemas/FaultResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {}
+          },
+          "422": {
+            "description": "Un-processable Entity (Semantic error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://api.swaggerhub.com/domains/CHAMP-Cargo-Systems/APIGatewayComponents/v1#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://api.swaggerhub.com/domains/CHAMP-Cargo-Systems/APIGatewayComponents/v1#/components/schemas/QuotaViolationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HouseAirWaybillData": {
+        "type": "object",
+        "required": [
+          "addressedMemberState",
+          "houseAirWaybill",
+          "shipper",
+          "consignee"
+        ],
+        "properties": {
+          "addressedMemberState": {
+            "type": "string",
+            "description": "Two letter EU country code, place where shipment will most likely enter the EU.",
+            "example": "DE"
+          },
+          "houseAirWaybill": {
+            "$ref": "#/components/schemas/HouseAirWaybillObject"
+          },
+          "shipper": {
+            "$ref": "#/components/schemas/ShipperConsigneeObject"
+          },
+          "consignee": {
+            "$ref": "#/components/schemas/ShipperConsigneeObject"
+          }
+        }
+      },
+      "HouseAirWaybillObject": {
+        "type": "object",
+        "required": [
+          "serialNumber",
+          "originCode",
+          "destinationCode",
+          "natureOfGoods",
+          "pieces",
+          "weight"
+        ],
+        "properties": {
+          "serialNumber": {
+            "type": "string",
+            "example": "LHR1001",
+            "description": "House waybill number."
+          },
+          "originCode": {
+            "type": "string",
+            "example": "JFK",
+            "description": "Airport/City Code of Origin."
+          },
+          "destinationCode": {
+            "type": "string",
+            "example": "MNL",
+            "description": "Airport/City Code of Destination."
+          },
+          "natureOfGoods": {
+            "type": "string",
+            "example": "FROZEN GOODS",
+            "description": "Description of packages in the shipment."
+          },
+          "pieces": {
+            "type": "integer",
+            "format": "int32",
+            "example": 12,
+            "description": "Number of pieces in House Shipment."
+          },
+          "weight": {
+            "$ref": "#/components/schemas/Weight"
+          }
+        }
+      },
+      "Weight": {
+        "type": "object",
+        "required": [
+          "amount",
+          "unit"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "example": "12.1",
+            "description": "Amount of weight."
+          },
+          "unit": {
+            "type": "string",
+            "example": "KG",
+            "description": "Unit of weight, either KG (KILOGRAM) or LB (POUND).",
+            "enum": [
+              "KG",
+              "LB"
+            ]
+          }
+        }
+      },
+      "ShipperConsigneeObject": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "JAGUAR CARS",
+            "description": "Name of participant"
+          },
+          "additionalName": {
+            "type": "string",
+            "example": "FORWARDING COMPANY",
+            "description": "Additional name of participant"
+          },
+          "address": {
+            "type": "object",
+            "required": [
+              "street",
+              "city",
+              "countryCode"
+            ],
+            "properties": {
+              "street": {
+                "type": "string",
+                "example": "75TH CUNNINGHAM HIGHWAY",
+                "description": "Street Address of participant"
+              },
+              "additionalAddress": {
+                "type": "string",
+                "example": "NORTH STREET",
+                "description": "Additional address of participant"
+              },
+              "city": {
+                "type": "string",
+                "example": "LONDON",
+                "description": "City of participant"
+              },
+              "stateOrProvince": {
+                "type": "string",
+                "example": "QUE",
+                "description": "State or Province of participant"
+              },
+              "countryCode": {
+                "type": "string",
+                "example": "GB",
+                "description": "Country code of participant"
+              },
+              "postCode": {
+                "type": "string",
+                "example": "7970123",
+                "description": "Post code of participant"
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "apikey",
+        "in": "header"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
