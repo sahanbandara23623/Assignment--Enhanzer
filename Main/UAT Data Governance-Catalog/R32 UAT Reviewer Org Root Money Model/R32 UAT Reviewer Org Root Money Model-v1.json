@@ -1,0 +1,31 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "R32 UAT Reviewer Org Root Money Model The DPDPA rights list includes Restriction of Processing and Object. The skill says these come from the XAPI list, but none of the allowed section citations cover them. The skill should say how to cite them, for example \"DPDPA 2023 - Right to object (XAPI rights model)\".",
+    "version": "1.0.0",
+    "description": "Money amount shared by APIs."
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "description": "An amount of money",
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Amount"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code"
+          }
+        }
+      }
+    }
+  }
+}
