@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "version": "v1",
-    "title": "TGS House Air Waybill Declarations",
+    "title": "TGS House Air Waybill Declarations The DPDPA rights list includes Restriction of Processing and Object. The skill says these come from the XAPI list, but none of the allowed section citations cover them. The skill should say how to cite them, for example \"DPDPA 2023 - Right to object (XAPI rights model)\".",
     "description": "This API allows consumers to submit House Air Waybill Declarations to CHAMP Traxon Global Security (TGS).",
     "termsOfService": "https://developer.champ.aero/terms",
     "contact": {
